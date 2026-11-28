@@ -1,0 +1,13 @@
+build/
+*.o
+*.d
+*.sst
+*.wal
+*.tmp
+.DS_Store
+lsmkv_cli
+lsmkv_test
+lsmkv_test_san
+lsmkv_bench
+*.dSYM/
+
