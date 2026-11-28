@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="lsmkv-engine Measured Benchmark Performance">
+  <rect x="0" y="0" width="960" height="400" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="36" y="40" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700">lsmkv-engine — Measured Throughput &amp; Bloom Filter Efficiency</text>
+  <text x="36" y="63" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Apple Silicon (arm64, Apple clang 16.0.0, -O2)  •  10,000 ops/workload  •  128B payloads  •  p = 0.01 Bloom filters</text>
+
+  <!-- Row 1: Random Get (Miss) -->
+  <text x="36" y="114" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Random Get (Miss)</text>
+  <rect x="230" y="96" width="520" height="26" rx="6" fill="#21262d"/>
+  <rect x="230" y="96" width="520" height="26" rx="6" fill="#3fb950"/>
+  <text x="764" y="114" fill="#3fb950" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="700">1,591,628 ops/s (0.63 us/op)</text>
+
+  <!-- Row 2: Sequential Put -->
+  <text x="36" y="164" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Sequential Put (WAL)</text>
+  <rect x="230" y="146" width="520" height="26" rx="6" fill="#21262d"/>
+  <rect x="230" y="146" width="215" height="26" rx="6" fill="#58a6ff"/>
+  <text x="764" y="164" fill="#58a6ff" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="700">  159,133 ops/s (6.28 us/op)</text>
+
+  <!-- Row 3: Random Put + Flush -->
+  <text x="36" y="214" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Random Put + Flush</text>
+  <rect x="230" y="196" width="520" height="26" rx="6" fill="#21262d"/>
+  <rect x="230" y="196" width="160" height="26" rx="6" fill="#79c0ff"/>
+  <text x="764" y="214" fill="#79c0ff" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="700">  104,138 ops/s (9.60 us/op)</text>
+
+  <!-- Row 4: Random Get (Hit) -->
+  <text x="36" y="264" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Random Get (Hit)</text>
+  <rect x="230" y="246" width="520" height="26" rx="6" fill="#21262d"/>
+  <rect x="230" y="246" width="95" height="26" rx="6" fill="#d29922"/>
+  <text x="764" y="264" fill="#d29922" font-family="'SFMono-Regular', Consolas, monospace" font-size="13" font-weight="700">   46,203 ops/s (21.64 us/op)</text>
+
+  <text x="230" y="292" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">Bar lengths plotted on logarithmic throughput scale for readability; exact measured rates shown on the right.</text>
+
+  <!-- KPI Summary Cards -->
+  <rect x="36" y="314" width="284" height="62" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="54" y="338" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Bloom Filter Disk-Read Avoidance</text>
+  <text x="54" y="361" fill="#3fb950" font-family="'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="700">99.07%  (19,813 skips / 187 reads)</text>
+
+  <rect x="338" y="314" width="284" height="62" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="356" y="338" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Full K-Way Compaction</text>
+  <text x="356" y="361" fill="#bc8cff" font-family="'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="700">15.76 ms  (→ 1 SSTable, 1.69 MB)</text>
+
+  <rect x="640" y="314" width="284" height="62" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+  <text x="658" y="338" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Verification &amp; Differential Fuzz</text>
+  <text x="658" y="361" fill="#58a6ff" font-family="'SFMono-Regular', Consolas, monospace" font-size="16" font-weight="700">7 / 7 Suites + 2,000-op Oracle</text>
+</svg>

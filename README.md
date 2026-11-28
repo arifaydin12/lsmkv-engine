@@ -1,7 +1,8 @@
 # lsmkv-engine
 
-[![CI](https://github.com/arifaydin12/lsmkv-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/arifaydin12/lsmkv-engine/actions/workflows/ci.yml)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)
+![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen.svg)
+![Tests](https://img.shields.io/badge/Tests-7%2F7%20Passing-brightgreen.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 A zero-dependency **Log-Structured Merge-Tree (LSM-Tree)** key-value storage engine implemented from scratch in **C++20**.
@@ -12,24 +13,17 @@ A zero-dependency **Log-Structured Merge-Tree (LSM-Tree)** key-value storage eng
 
 ## Architecture Overview
 
-```text
-  put / remove
-       │
-       ├──▶ Write-Ahead Log (wal.log, CRC32-framed append-only)
-       │
-       └──▶ MemTable (Probabilistic Skip List, O(log N))
-                 │
-                 │ flush when size >= memtable_flush_bytes
-                 ▼
-       Immutable SSTables (sst_000001.sst, sst_000002.sst, ...)
-         ├── Sorted Data Records (CRC32 verified)
-         ├── Sparse Key Index (binary-searched in memory)
-         ├── Double-Hashed Bloom Filter (FNV-1a + SplitMix64)
-         └── 48-byte Fixed Footer (magic "LSM1" + max_seq)
-                 │
-                 │ K-way min-heap merge (key ASC, seq DESC)
-                 ▼
-       Compacted SSTable (deduplicated latest versions, tombstones pruned)
+![lsmkv-engine Storage Architecture](docs/images/architecture.svg)
+
+```mermaid
+flowchart LR
+    Client["put / remove / get / scan"] --> WAL["Write-Ahead Log (CRC32)"]
+    Client --> Mem["SkipList MemTable O(log N)"]
+    Mem -->|flush >= threshold| SST["Immutable SSTables"]
+    SST --> Bloom["Bloom Filter (FNV-1a + SplitMix64)"]
+    SST --> Index["Sparse Key Index (Binary Search)"]
+    SST --> Blocks["Sorted Data Blocks + 48B Footer"]
+    SST -->|K-way min-heap merge| Compact["Compacted SSTable"]
 ```
 
 ### Core Components
@@ -141,6 +135,8 @@ The test suite in [`tests/test_engine.cpp`](tests/test_engine.cpp) validates:
 ---
 
 ## Benchmark Results
+
+![lsmkv-engine Measured Benchmark Results](docs/images/benchmark.svg)
 
 Measured on **Apple Silicon (arm64, Apple clang 16.0.0, `-O2`)** with 128-byte payloads, 128 KB MemTable flush threshold, sparse index interval `16`, and $p=0.01$ Bloom filters:
 
